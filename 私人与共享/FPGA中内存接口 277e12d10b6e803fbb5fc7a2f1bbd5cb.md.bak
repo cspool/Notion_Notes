@@ -1,0 +1,203 @@
+# FPGA中内存接口
+
+[https://www.xilinx.com/support/documents/ip_documentation/mig_7series/v4_1/ug586_7Series_MIS.pdf](https://www.xilinx.com/support/documents/ip_documentation/mig_7series/v4_1/ug586_7Series_MIS.pdf)
+
+# Example：66
+
+**memc_ui_top**是**基于标准UI的内存接口**(**ui_top+MC+PHY**),是FPGA访问内存的接口;
+
+user_design_top包含memc_ui_top来包装复杂的内存访问、iodelayctrl来协调FPGA时序、infrastructure是提供时钟的架构;
+
+traffic generator是FPGA**访问内存命令**的生成器；
+
+![image.png](FPGA%E4%B8%AD%E5%86%85%E5%AD%98%E6%8E%A5%E5%8F%A3/image.png)
+
+![image.png](FPGA%E4%B8%AD%E5%86%85%E5%AD%98%E6%8E%A5%E5%8F%A3/image%201.png)
+
+**memc_ui_top_axi**是**基于AXI的内存接口**(**AXI+MC+PHY**),是FPGA访问内存的接口;
+
+traffic generator也通过**AXI**和内存接口的AXI通信；
+
+![image.png](FPGA%E4%B8%AD%E5%86%85%E5%AD%98%E6%8E%A5%E5%8F%A3/image%202.png)
+
+![image.png](FPGA%E4%B8%AD%E5%86%85%E5%AD%98%E6%8E%A5%E5%8F%A3/image%203.png)
+
+# 内存接口Core：90
+
+**native inter>user inter>axi inter**是**层层封装**的接口，提供简单易用、processor的AXI访问、ECC控制、独立读写通道等**特性**；
+
+native inter是内存控制器提供访问DDR的接口；
+
+user inter是user inter block将native inter包装后提供的接口；
+
+axi slave inter是将AXI请求映射到user inter的接口；
+
+![image.png](FPGA%E4%B8%AD%E5%86%85%E5%AD%98%E6%8E%A5%E5%8F%A3/image%204.png)
+
+![image.png](FPGA%E4%B8%AD%E5%86%85%E5%AD%98%E6%8E%A5%E5%8F%A3/image%205.png)
+
+![image.png](FPGA%E4%B8%AD%E5%86%85%E5%AD%98%E6%8E%A5%E5%8F%A3/image%206.png)
+
+![image.png](FPGA%E4%B8%AD%E5%86%85%E5%AD%98%E6%8E%A5%E5%8F%A3/image%207.png)
+
+# FPGA时钟架构
+
+时钟网络传递时钟信号；
+
+![image.png](FPGA%E4%B8%AD%E5%86%85%E5%AD%98%E6%8E%A5%E5%8F%A3/image%208.png)
+
+当DDR时钟CK超过667M时，**参考时钟频率**要求300/400M，否则只需要200M，该时钟**由MIG负责**生成MMCM来提供；
+
+一些相位**phaser**的要求；
+
+![image.png](FPGA%E4%B8%AD%E5%86%85%E5%AD%98%E6%8E%A5%E5%8F%A3/image%209.png)
+
+![image.png](FPGA%E4%B8%AD%E5%86%85%E5%AD%98%E6%8E%A5%E5%8F%A3/image%2010.png)
+
+![image.png](FPGA%E4%B8%AD%E5%86%85%E5%AD%98%E6%8E%A5%E5%8F%A3/image%2011.png)
+
+**IO内侧**逻辑（MC侧）的时钟频率是DDR时钟的1/2或1/4，由全局时钟资源提供，比例由MIG的控制器决定；
+
+接口时钟是**内存接口PHY**提供给DDR的时钟CK，**内存控制器MC**和内存接口交互的时钟PHY_clk；
+
+![image.png](FPGA%E4%B8%AD%E5%86%85%E5%AD%98%E6%8E%A5%E5%8F%A3/image%2012.png)
+
+![image.png](FPGA%E4%B8%AD%E5%86%85%E5%AD%98%E6%8E%A5%E5%8F%A3/image%2013.png)
+
+**写DDR路径** IO时钟
+
+![image.png](FPGA%E4%B8%AD%E5%86%85%E5%AD%98%E6%8E%A5%E5%8F%A3/image%2014.png)
+
+**读DDR路径** IO时钟
+
+![image.png](FPGA%E4%B8%AD%E5%86%85%E5%AD%98%E6%8E%A5%E5%8F%A3/image%2015.png)
+
+IDELAY**参考时钟**：PLL提供200M给MIG，MIG自动生成MMCM倍频出IDELAY所需的时钟；
+
+![image.png](FPGA%E4%B8%AD%E5%86%85%E5%AD%98%E6%8E%A5%E5%8F%A3/image%2016.png)
+
+# 内存控制器
+
+![image.png](FPGA%E4%B8%AD%E5%86%85%E5%AD%98%E6%8E%A5%E5%8F%A3/image%2017.png)
+
+![image.png](FPGA%E4%B8%AD%E5%86%85%E5%AD%98%E6%8E%A5%E5%8F%A3/image%2018.png)
+
+![image.png](FPGA%E4%B8%AD%E5%86%85%E5%AD%98%E6%8E%A5%E5%8F%A3/image%2019.png)
+
+。。。
+
+# PHY
+
+![image.png](FPGA%E4%B8%AD%E5%86%85%E5%AD%98%E6%8E%A5%E5%8F%A3/image%2020.png)
+
+内存控制器和PHY交互的时钟**PHY_clk**比DDR时钟频率**CK**慢，频率比是1/2或1/4，因为PHY控制逻辑dedicated；
+
+![image.png](FPGA%E4%B8%AD%E5%86%85%E5%AD%98%E6%8E%A5%E5%8F%A3/image%2021.png)
+
+PHY Block
+
+![image.png](FPGA%E4%B8%AD%E5%86%85%E5%AD%98%E6%8E%A5%E5%8F%A3/image%2022.png)
+
+内存初始化和校验过程
+
+![image.png](FPGA%E4%B8%AD%E5%86%85%E5%AD%98%E6%8E%A5%E5%8F%A3/image%2023.png)
+
+![image.png](FPGA%E4%B8%AD%E5%86%85%E5%AD%98%E6%8E%A5%E5%8F%A3/image%2024.png)
+
+![image.png](FPGA%E4%B8%AD%E5%86%85%E5%AD%98%E6%8E%A5%E5%8F%A3/image%2025.png)
+
+IO体系结构
+
+PHY控制块
+
+![image.png](FPGA%E4%B8%AD%E5%86%85%E5%AD%98%E6%8E%A5%E5%8F%A3/image%2026.png)
+
+PHY控制接口
+
+![image.png](FPGA%E4%B8%AD%E5%86%85%E5%AD%98%E6%8E%A5%E5%8F%A3/image%2027.png)
+
+PHY控制字
+
+![image.png](FPGA%E4%B8%AD%E5%86%85%E5%AD%98%E6%8E%A5%E5%8F%A3/image%2028.png)
+
+![image.png](FPGA%E4%B8%AD%E5%86%85%E5%AD%98%E6%8E%A5%E5%8F%A3/image%2029.png)
+
+![image.png](FPGA%E4%B8%AD%E5%86%85%E5%AD%98%E6%8E%A5%E5%8F%A3/image%2030.png)
+
+PHY控制块行为
+
+![image.png](FPGA%E4%B8%AD%E5%86%85%E5%AD%98%E6%8E%A5%E5%8F%A3/image%2031.png)
+
+## command path
+
+A[11:0]是**地址**，A[15:12]、BA、WE、CAS、RAS等是**控制**，分别设置OSERDER（SDR的并转串），DDR驱动时钟CK由DDR_clk通过ODDR（SDR转DDR）生成；
+
+![image.png](FPGA%E4%B8%AD%E5%86%85%E5%AD%98%E6%8E%A5%E5%8F%A3/image%2032.png)
+
+![image.png](FPGA%E4%B8%AD%E5%86%85%E5%AD%98%E6%8E%A5%E5%8F%A3/image%2033.png)
+
+command时序
+
+![image.png](FPGA%E4%B8%AD%E5%86%85%E5%AD%98%E6%8E%A5%E5%8F%A3/image%2034.png)
+
+## data path
+
+![image.png](FPGA%E4%B8%AD%E5%86%85%E5%AD%98%E6%8E%A5%E5%8F%A3/image%2035.png)
+
+![image.png](FPGA%E4%B8%AD%E5%86%85%E5%AD%98%E6%8E%A5%E5%8F%A3/image%2036.png)
+
+![image.png](FPGA%E4%B8%AD%E5%86%85%E5%AD%98%E6%8E%A5%E5%8F%A3/image%2037.png)
+
+![image.png](FPGA%E4%B8%AD%E5%86%85%E5%AD%98%E6%8E%A5%E5%8F%A3/image%2038.png)
+
+读数据时序
+
+![image.png](FPGA%E4%B8%AD%E5%86%85%E5%AD%98%E6%8E%A5%E5%8F%A3/image%2039.png)
+
+## MC到PHY
+
+![image.png](FPGA%E4%B8%AD%E5%86%85%E5%AD%98%E6%8E%A5%E5%8F%A3/image%2040.png)
+
+# 内存接口Core提供的接口
+
+内存接口Core中内存控制器直接提供native inter；
+
+native inter经过user inter block封装出user inter；
+
+user inter可被AXI slave inter block封装支持AXI传输；
+
+![image.png](FPGA%E4%B8%AD%E5%86%85%E5%AD%98%E6%8E%A5%E5%8F%A3/image%2041.png)
+
+## AXI&MC：163
+
+提供AXI接口到user inter的映射
+
+![image.png](FPGA%E4%B8%AD%E5%86%85%E5%AD%98%E6%8E%A5%E5%8F%A3/image%2042.png)
+
+## UI&MC：164
+
+**user inter**是将DDR的Rank-Bank-Row-Column的**高维地址封装成线性地址**，提供2种映射，根据数据排布选择最优控制效率的格式；
+
+![image.png](FPGA%E4%B8%AD%E5%86%85%E5%AD%98%E6%8E%A5%E5%8F%A3/image%2043.png)
+
+![image.png](FPGA%E4%B8%AD%E5%86%85%E5%AD%98%E6%8E%A5%E5%8F%A3/image%2044.png)
+
+![image.png](FPGA%E4%B8%AD%E5%86%85%E5%AD%98%E6%8E%A5%E5%8F%A3/image%2045.png)
+
+![image.png](FPGA%E4%B8%AD%E5%86%85%E5%AD%98%E6%8E%A5%E5%8F%A3/image%2046.png)
+
+## native&MC：172
+
+直接使用MC提供的接口；
+
+![image.png](FPGA%E4%B8%AD%E5%86%85%E5%AD%98%E6%8E%A5%E5%8F%A3/image%2047.png)
+
+![image.png](FPGA%E4%B8%AD%E5%86%85%E5%AD%98%E6%8E%A5%E5%8F%A3/image%2048.png)
+
+## Physical Layer Inter（no MC）：174
+
+不使用MC而自行满足DDR要求的信号和时序约束；
+
+![image.png](FPGA%E4%B8%AD%E5%86%85%E5%AD%98%E6%8E%A5%E5%8F%A3/image%2049.png)
+
+![image.png](FPGA%E4%B8%AD%E5%86%85%E5%AD%98%E6%8E%A5%E5%8F%A3/image%2050.png)

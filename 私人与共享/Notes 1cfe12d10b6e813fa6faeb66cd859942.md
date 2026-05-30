@@ -1,0 +1,13 @@
+# Notes
+
+[加速器设计草稿](Notes/%E5%8A%A0%E9%80%9F%E5%99%A8%E8%AE%BE%E8%AE%A1%E8%8D%89%E7%A8%BF%201cfe12d10b6e8113b0d1c457c3414044.md)
+
+[FPGA设计经验](Notes/FPGA%E8%AE%BE%E8%AE%A1%E7%BB%8F%E9%AA%8C%201f2e12d10b6e80eda4b9ec441bbfbaef.md)
+
+[DNN模型](Notes/DNN%E6%A8%A1%E5%9E%8B%201f2e12d10b6e801c8af6e7ddab7e585d.md)
+
+[AI Arch](Notes/AI%20Arch%201f3e12d10b6e8029af2dcab7146a356e.md)
+
+[论文阅读](Notes/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB%201fae12d10b6e80f9a6feeaa4e01ac51a.md)
+
+[NVIDIA](Notes/NVIDIA%20215e12d10b6e80a7a0d2cd4b7b3f911a.md)

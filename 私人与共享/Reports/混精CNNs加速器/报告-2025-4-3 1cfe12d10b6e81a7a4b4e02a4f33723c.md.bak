@@ -1,0 +1,101 @@
+# 报告-2025-4-3
+
+# 1、进度
+
+1、4核（总256*4个DSP48E）的上板测试，结果无误。
+
+2、8核（总256*8个DSP48E）的100MHz实现时,布线拥塞，LUT资源约400K；200MHz时，时序违例。
+
+3、12核（总256*12个DSP48E）的LUT资源超过限制。
+
+4、卷积上板测试结果
+
+测试案例：w1a8，k=3，s=1，p=1，输出通道of=128，输出宽度ox=32，输出高度oy=6，输入通道nif=4。 
+
+![_cgi-bin_mmwebwx-bin_webwxgetmsgimg__&MsgID=3619319351100029690&skey=@crypt_c64525af_8965235c8f9d8378a18bd67a17179d46&mmweb_appid=wx_webfilehelper.jpg](%E6%8A%A5%E5%91%8A-2025-4-3/_cgi-bin_mmwebwx-bin_webwxgetmsgimg__MsgID3619319351100029690skeycrypt_c64525af_8965235c8f9d8378a18bd67a17179d46mmweb_appidwx_webfilehelper.jpg)
+
+![_cgi-bin_mmwebwx-bin_webwxgetmsgimg__&MsgID=5346035099206203010&skey=@crypt_c64525af_8965235c8f9d8378a18bd67a17179d46&mmweb_appid=wx_webfilehelper.jpg](%E6%8A%A5%E5%91%8A-2025-4-3/_cgi-bin_mmwebwx-bin_webwxgetmsgimg__MsgID5346035099206203010skeycrypt_c64525af_8965235c8f9d8378a18bd67a17179d46mmweb_appidwx_webfilehelper.jpg)
+
+# 2、卷积demo的资源消耗
+
+## 1 summary
+
+| Resource | Utilization | Available | Utilization % |
+| --- | --- | --- | --- |
+| LUT | 219323 | 433200 | 50.63 |
+| LUTRAM | 8287 | 174200 | 4.76 |
+| FF | 155775 | 866400 | 17.98 |
+| BRAM | 384 | 1470 | 26.12 |
+| DSP | 1536 | 3600 | 42.67 |
+| IO | 116 | 850 | 13.65 |
+| MMCM | 2 | 20 | 10.00 |
+| PLL | 1 | 20 | 5.00 |
+
+## 2 hierarchy
+
+见文件
+
+# 3、ila信息
+
+**All depth=1024**
+
+### ila_ddr3_rw_inst
+
+| Signal Name | Bit Width |
+| --- | --- |
+| clk | - |
+| ena | 1 |
+| state | 4 |
+| app_en | 1 |
+| app_cmd | 3 |
+| app_rdy | 1 |
+| app_addr | 29 |
+| app_wdf_wren | 1 |
+| app_wdf_rdy | 1 |
+| app_wr_data_rdy | 1 |
+| app_wr_addr_valid | 1 |
+| app_wdf_data | 512 |
+| cnt_write_addr | 10 |
+| cnt_write_data | 10 |
+| write_data_over | 1 |
+| write_addr_over | 1 |
+| app_rd_data | 512 |
+| app_rd_data_valid | 1 |
+| app_rd_addr_valid | 1 |
+| cnt_read_addr | 10 |
+| cnt_read_data | 10 |
+| read_addr_over | 1 |
+| read_data_over | 1 |
+
+### ila_wiz_40M_inst
+
+| Signal Name | Bit Width |
+| --- | --- |
+| clk_40M | - |
+| rst_n | - |
+| clk_40MHz_locked | - |
+
+### ila_ddr3_top_inst
+
+| Signal Name | Bit Width |
+| --- | --- |
+| ui_clk | - |
+| ui_rst | - |
+| ddr_start | - |
+| init_calib_complete | - |
+
+### ila_ddr3_init_inst
+
+| Signal Name | Bit Width |
+| --- | --- |
+| ui_clk | - |
+| init_ddr_rdy | 1 |
+| init_ddr_wdf_data_rdy | 1 |
+| init_ddr_wr_finish | 1 |
+| init_ddr_cmd | 3 |
+| init_ddr_cmd_valid | 1 |
+| init_ddr_wdf_data | UI_WIDTH |
+| init_ddr_wdf_data_valid | 1 |
+| init_ddr_base_addr | ADDR_WIDTH |
+| init_ddr_size | 10 |
+| init_done | 1 |

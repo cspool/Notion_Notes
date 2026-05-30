@@ -1,0 +1,122 @@
+# 轻量目标检测模型
+
+权重参数默认二值化量化（1bit），激活值默认量化到8bit且不再使用就丢弃，估算最小峰值内存。
+
+## VGG
+
+ref：VERY DEEP CONVOLUTIONAL NETWORKS FOR LARGE-SCALE IMAGE RECOGNITION
+
+![image.png](%E8%BD%BB%E9%87%8F%E7%9B%AE%E6%A0%87%E6%A3%80%E6%B5%8B%E6%A8%A1%E5%9E%8B/image.png)
+
+| Model | Params (Million) | Storage W1 (MB) | Peak RAM A8 (MB) | Min Hardware Req (MB) |
+| --- | --- | --- | --- | --- |
+| vgg11 | 132.86 | 15.84 | 6.12 | 21.96 |
+| vgg11_bn | 132.87 | 15.84 | 6.12 | 21.96 |
+| vgg13 | 133.05 | 15.86 | 6.12 | 21.99 |
+| vgg13_bn | 133.05 | 15.86 | 6.12 | 21.99 |
+| vgg16 | 138.36 | 16.49 | 6.12 | 22.62 |
+| vgg16_bn | 138.37 | 16.49 | 6.12 | 22.62 |
+| vgg19 | 143.67 | 17.13 | 6.12 | 23.25 |
+| vgg19_bn | 143.68 | 17.13 | 6.12 | 23.25 |
+
+## MobileNet
+
+ref：**MobileNets: Efficient Convolutional Neural Networks for Mobile Vision Applications**
+
+**ref：MobileNetV2: Inverted Residuals and Linear Bottlenecks**
+
+**ref：Searching for MobileNetV3**
+
+[https://huggingface.co/docs/timm/models/mobilenet-v2](https://huggingface.co/docs/timm/models/mobilenet-v2)
+
+![image.png](%E8%BD%BB%E9%87%8F%E7%9B%AE%E6%A0%87%E6%A3%80%E6%B5%8B%E6%A8%A1%E5%9E%8B/image%201.png)
+
+![image.png](%E8%BD%BB%E9%87%8F%E7%9B%AE%E6%A0%87%E6%A3%80%E6%B5%8B%E6%A8%A1%E5%9E%8B/image%202.png)
+
+![image.png](%E8%BD%BB%E9%87%8F%E7%9B%AE%E6%A0%87%E6%A3%80%E6%B5%8B%E6%A8%A1%E5%9E%8B/image%203.png)
+
+| Model | Params (M) | Storage W1 (MB) | Peak RAM A8 (MB) | Total HW Req (MB) |
+| --- | --- | --- | --- | --- |
+| mobilenet_v3_small | 2.54 | 0.3 | 0.43 | 0.73 |
+| mobilenet_v3_large | 5.48 | 0.65 | 1.53 | 2.18 |
+| mobilenet_v2 | 3.5 | 0.42 | 2.3 | 2.71 |
+
+## ResNet
+
+ref：Deep Residual Learning for Image Recognition
+
+[https://huggingface.co/docs/timm/models/resnet](https://huggingface.co/docs/timm/models/resnet)
+
+![image.png](%E8%BD%BB%E9%87%8F%E7%9B%AE%E6%A0%87%E6%A3%80%E6%B5%8B%E6%A8%A1%E5%9E%8B/image%204.png)
+
+| Model | Params (M) | Storage W1 (MB) | Peak RAM A8 (MB) | Total HW Req (MB) |
+| --- | --- | --- | --- | --- |
+| resnet18 | 11.69 | 1.39 | 1.53 | 2.92 |
+| resnet34 | 21.8 | 2.6 | 1.53 | 4.13 |
+| resnet50 | 25.56 | 3.05 | 1.53 | 4.58 |
+| resnet101 | 44.55 | 5.31 | 1.53 | 6.84 |
+| resnet152 | 60.19 | 7.18 | 1.53 | 8.71 |
+
+## YOLO
+
+ref：[https://docs.ultralytics.com/zh/models/](https://docs.ultralytics.com/zh/models/)
+
+ref：[https://docs.ultralytics.com/zh/yolov5/tutorials/architecture_description/](https://docs.ultralytics.com/zh/yolov5/tutorials/architecture_description/)
+
+ref：WHAT IS YOLOV8: AN IN-DEPTH EXPLORATION OF THE INTERNAL FEATURES OF THE NEXT-GENERATION OBJECT DETECTOR
+
+ref：[https://b10515007.medium.com/yolov3-詳細解說-22e3da36260a](https://b10515007.medium.com/yolov3-%E8%A9%B3%E7%B4%B0%E8%A7%A3%E8%AA%AA-22e3da36260a)
+
+ref：[https://www.facebook.com/proftw/posts/yolo第11版模型架構yolov11-model-architecturehttpsmediumcomnikhil-rao-20yolov11-explain/1175277204597905/](https://www.facebook.com/proftw/posts/yolo%E7%AC%AC11%E7%89%88%E6%A8%A1%E5%9E%8B%E6%9E%B6%E6%A7%8Byolov11-model-architecturehttpsmediumcomnikhil-rao-20yolov11-explain/1175277204597905/)
+
+![image.png](%E8%BD%BB%E9%87%8F%E7%9B%AE%E6%A0%87%E6%A3%80%E6%B5%8B%E6%A8%A1%E5%9E%8B/image%205.png)
+
+**YOLOv3**
+
+![image.png](%E8%BD%BB%E9%87%8F%E7%9B%AE%E6%A0%87%E6%A3%80%E6%B5%8B%E6%A8%A1%E5%9E%8B/image%206.png)
+
+**YOLOv8**
+
+![image.png](%E8%BD%BB%E9%87%8F%E7%9B%AE%E6%A0%87%E6%A3%80%E6%B5%8B%E6%A8%A1%E5%9E%8B/image%207.png)
+
+**YOLOv11**
+
+![image.png](%E8%BD%BB%E9%87%8F%E7%9B%AE%E6%A0%87%E6%A3%80%E6%B5%8B%E6%A8%A1%E5%9E%8B/image%208.png)
+
+**YOLOv5**
+
+![image.png](%E8%BD%BB%E9%87%8F%E7%9B%AE%E6%A0%87%E6%A3%80%E6%B5%8B%E6%A8%A1%E5%9E%8B/image%209.png)
+
+**YOLOv10**
+
+![image.png](%E8%BD%BB%E9%87%8F%E7%9B%AE%E6%A0%87%E6%A3%80%E6%B5%8B%E6%A8%A1%E5%9E%8B/image%2010.png)
+
+![image.png](%E8%BD%BB%E9%87%8F%E7%9B%AE%E6%A0%87%E6%A3%80%E6%B5%8B%E6%A8%A1%E5%9E%8B/image%2011.png)
+
+| Version | Scale | Model File | Params (M) | Storage W1 (MB) | Peak RAM A8 (MB) | Total HW Req (MB) |
+| --- | --- | --- | --- | --- | --- | --- |
+| V3 | Tiny | yolov3-tiny.pt | 12.87 | 1.45 | 12.5 | 13.95 |
+| V3 | Large | yolov3.pt | 193.64 | 12.37 | 25 | 37.37 |
+| V5 | Nano | yolov5n.pt | 4.51 | 0.32 | 3.12 | 3.44 |
+| V5 | Small | yolov5s.pt | 15.98 | 1.09 | 6.25 | 7.34 |
+| V5 | Medium | yolov5m.pt | 55.08 | 2.99 | 9.38 | 12.37 |
+| V5 | Large | yolov5l.pt | 132.64 | 6.34 | 12.5 | 18.84 |
+| V8 | Nano | yolov8n.pt | 5.26 | 0.38 | 3.12 | 3.5 |
+| V8 | Small | yolov8s.pt | 18.99 | 1.33 | 6.25 | 7.58 |
+| V8 | Medium | yolov8m.pt | 48.51 | 3.09 | 9.38 | 12.46 |
+| V8 | Large | yolov8l.pt | 85.9 | 5.21 | 12.5 | 17.71 |
+| V9 | Tiny | yolov9t.pt | 4.84 | 0.25 | 3.12 | 3.38 |
+| V9 | Medium | yolov9c.pt | 54.93 | 3.05 | 12.5 | 15.55 |
+| V9 | Large | yolov9e.pt | 137.82 | 6.94 | 12.5 | 19.44 |
+| V10 | Nano | yolov10n.pt | 4.93 | 0.33 | 3.12 | 3.46 |
+| V10 | Small | yolov10s.pt | 14.65 | 0.97 | 6.25 | 7.22 |
+| V10 | Medium | yolov10m.pt | 32.91 | 1.98 | 9.38 | 11.35 |
+| V10 | Large | yolov10l.pt | 54.43 | 3.09 | 12.5 | 15.59 |
+| V11 | Nano | yolo11n.pt | 4.74 | 0.31 | 3.12 | 3.44 |
+| V11 | Small | yolo11s.pt | 17.42 | 1.13 | 6.25 | 7.38 |
+| V11 | Medium | yolo11m.pt | 35.73 | 2.4 | 12.5 | 14.9 |
+| V11 | Large | yolo11l.pt | 53.97 | 3.02 | 12.5 | 15.52 |
+
+## 二值化量化效果案例
+
+![image.png](%E8%BD%BB%E9%87%8F%E7%9B%AE%E6%A0%87%E6%A3%80%E6%B5%8B%E6%A8%A1%E5%9E%8B/image%2012.png)

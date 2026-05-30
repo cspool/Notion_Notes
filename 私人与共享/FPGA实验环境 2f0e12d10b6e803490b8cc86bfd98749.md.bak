@@ -1,0 +1,111 @@
+# FPGA实验环境
+
+# 模型处理
+
+vgg和yolo
+
+推理中加钩子获取每个layer的**参数和输入输出**，layer的粒度是Class定义的算子（self.xxx），layer的各种txt文件（张量和内存排布格式）。
+
+指令生成：基于vgg的onnx人工生成，基于yolo的yaml和模块实现人工生成，地址计算excel。
+
+参数和输入txt通过脚本转为bin格式，执行实验流程中的通过ccs写入内存。
+
+# 实验流程
+
+网络在开发板运行
+
+1、RTL的实现、烧录
+
+2、开发板相关
+
+开发板：fpga、cpu、dsp
+
+白色Cable：连接host和开发版，usb-host，彩线-开发板：TDI、TDO。。。
+
+红色DSP仿真器：dsp的firmware、driver？dsp的软件接口
+
+电源：1.6A，12V以下。
+
+3、软件调试
+
+Vivado开发RTL，vio启动和复位（理论上DSP控制）
+
+ccs：code composor studio，DSP代码开发
+
+main.c接口，dsp和fpga之间的控制交互
+
+emif初始化fpga buffer数据、srio读写fpga dram数据。
+
+调试执行main函数：ddr权限在dsp和fpga之间转换（emif设置fpga中权限寄存器）。
+
+4、ccs main
+
+dsp作为主控，通过emif和srio控制fpga。
+
+因为dsp和host之间只能共享dsp-dram，而fpga-dram只能被dsp和fpga共享，host无法直接往fpga-dram里写，所以需要用dsp-dram作中介。
+
+emif指令：dsp读取host文件，通过fpga的emif接口，初始化buffer，fpga dram权限交给dsp。
+
+执行到SRIO之前，debug断点，停止main，执行load-memory脚本的load-weight-input（读取host文件，加载到DSP-dram或仿真器内存）。
+
+srio DMA指令：debug断点继续，srio-write-if，将dsp dram数据写到FPGA。
+
+dsp通过emif设置fpga dram的控制权限，还给fpga。
+
+权限交还后，设置断点，vivado设置vio，启动fpga的ena，启动推理。
+
+fpga done信号拉高后，断点结束，dsp取回dram权限。
+
+dsp读取fpga的dram到dsp dram，dsp执行load-memory的save-output将dsp dram数据写回host。
+
+# 代码架构
+
+mod、top、ddr-ctrl、。。。
+
+rtl
+
+![26ec53684df44582c473ee9983d145ce.PNG](FPGA%E5%AE%9E%E9%AA%8C%E7%8E%AF%E5%A2%83/26ec53684df44582c473ee9983d145ce.png)
+
+![8a8aaabb5c3095f5e8612a8f889a723c.PNG](FPGA%E5%AE%9E%E9%AA%8C%E7%8E%AF%E5%A2%83/8a8aaabb5c3095f5e8612a8f889a723c.png)
+
+![f8da3183178611219eda6bbad0a2292a.PNG](FPGA%E5%AE%9E%E9%AA%8C%E7%8E%AF%E5%A2%83/f8da3183178611219eda6bbad0a2292a.png)
+
+![ac120eee323065b51b11eb40a9d6ba52.PNG](FPGA%E5%AE%9E%E9%AA%8C%E7%8E%AF%E5%A2%83/ac120eee323065b51b11eb40a9d6ba52.png)
+
+![62a88bd182bca6fb4d8453a0a44efb7b.PNG](FPGA%E5%AE%9E%E9%AA%8C%E7%8E%AF%E5%A2%83/62a88bd182bca6fb4d8453a0a44efb7b.png)
+
+![c81c2b6ef5e29a56cb029f90a842cf02.PNG](FPGA%E5%AE%9E%E9%AA%8C%E7%8E%AF%E5%A2%83/c81c2b6ef5e29a56cb029f90a842cf02.png)
+
+![77f6c89e141e2609d0b6c2dd96e38454.PNG](FPGA%E5%AE%9E%E9%AA%8C%E7%8E%AF%E5%A2%83/77f6c89e141e2609d0b6c2dd96e38454.png)
+
+ccs dsp code和脚本
+
+![ab428ae42278c7205aeea5a0c0e9b193.PNG](FPGA%E5%AE%9E%E9%AA%8C%E7%8E%AF%E5%A2%83/ab428ae42278c7205aeea5a0c0e9b193.png)
+
+# 工具代码
+
+编译、指令生成、内存写入、ccs接口、模型导出。。
+
+dsp代码 c：dsp和fpga的交互。
+
+ccs脚本，仿真器：控制host和dsp的交互。
+
+文件格式：
+
+data和data-bin是host写入dsp的数据。dat和txt是host读取dsp内存的数据，验证读写正确性。
+
+flow：
+
+ccs执行dsp code，让dsp初始化fpga，断点。
+
+ccs执行脚本，host写入dsp内存。
+
+dsp code继续，dsp写入fpga内存（srio）。
+
+转移ddr控制权给fpga，取回控制权之前设置断点，点vivado的vio开始推理。
+
+vio done，dsp code继续，取回控制权，读取fpga内存到dsp内存（srio）。
+
+设置断点或者单步调试，ccs执行脚本，读到host（dat）。
+
+dat转txt，和答案对比。
